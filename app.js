@@ -49,7 +49,7 @@
     for (const v of test.videos) {
       const node = tpl.content.firstElementChild.cloneNode(true);
       node.dataset.letter = v.letter;
-      node.querySelector(".letter").textContent = `Vídeo ${v.letter}`;
+      node.querySelector(".letter").textContent = `Video ${v.letter}`;
       const video = node.querySelector("video");
       video.src = v.src;
       video.addEventListener("play", () => {
@@ -93,20 +93,20 @@
       else delete card.dataset.rank;
       const badge = card.querySelector(".badge");
       badge.hidden = !r;
-      badge.textContent = r ? `${r}º` : "";
+      badge.textContent = r ? ["", "1st", "2nd", "3rd"][r] : "";
       card.querySelectorAll(".rank button").forEach((b) =>
         b.setAttribute("aria-pressed", String(Number(b.dataset.pos) === r)),
       );
     });
     const complete = Object.keys(ranks).length === 3;
-    $("#ranking-summary").textContent = complete ? `Tu orden: ${ordered().join(" > ")}` : "";
+    $("#ranking-summary").textContent = complete ? `Your ranking: ${ordered().join(" > ")}` : "";
     $("#submit").disabled = !complete;
   }
 
   async function submit() {
     const btn = $("#submit");
     btn.disabled = true;
-    btn.textContent = "Enviando…";
+    btn.textContent = "Sending…";
     $("#submit-error").hidden = true;
     const ranking = ordered();
     // Sent by email via FormSubmit; field names are what you see in the email.
@@ -151,7 +151,7 @@
     const ok = results.some((r) => r.status === "fulfilled" && r.value === true);
     if (!ok) {
       btn.disabled = false;
-      btn.textContent = "Enviar mi orden";
+      btn.textContent = "Submit my ranking";
       $("#submit-error").hidden = false;
       return;
     }
