@@ -1,1 +1,4 @@
-{ "endpoint": "https://formsubmit.co/ajax/manu@nexusclips.com" }
+{
+  "endpoint": "https://formsubmit.co/ajax/manu@nexusclips.com",
+  "ntfyTopic": "tedicion-df8c09ba6ab8e1b5"
+}

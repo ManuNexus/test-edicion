@@ -27,6 +27,7 @@
       return show("error");
     }
     test.endpoint = config.endpoint;
+    test.ntfyTopic = config.ntfyTopic;
     document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = test.name));
 
     const prev = localStorage.getItem(doneKey);
@@ -124,18 +125,30 @@
       Token: token,
       Navegador: navigator.userAgent,
     };
-    let ok = false;
-    try {
-      const res = await fetch(test.endpoint, {
-        method: "POST",
-        body: JSON.stringify(payload),
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-      });
-      const json = await res.json().catch(() => ({}));
-      ok = res.ok && String(json.success) === "true";
-    } catch {
-      ok = false;
-    }
+    // Two independent channels; the answer counts as sent if either accepts it.
+    const toEmail = fetch(test.endpoint, {
+      method: "POST",
+      body: JSON.stringify(payload),
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+    })
+      .then((r) => r.json())
+      .then((j) => String(j.success) === "true");
+    const toNtfy = test.ntfyTopic
+      ? fetch("https://ntfy.sh/", {
+          method: "POST",
+          body: JSON.stringify({
+            topic: test.ntfyTopic,
+            title: `${test.name}: ${ranking.join(" > ")}`,
+            tags: ["trophy"],
+            message: Object.entries(payload)
+              .filter(([k]) => !k.startsWith("_"))
+              .map(([k, v]) => `${k}: ${v}`)
+              .join("\n"),
+          }),
+        }).then((r) => r.ok)
+      : Promise.resolve(false);
+    const results = await Promise.allSettled([toEmail, toNtfy]);
+    const ok = results.some((r) => r.status === "fulfilled" && r.value === true);
     if (!ok) {
       btn.disabled = false;
       btn.textContent = "Enviar mi orden";
