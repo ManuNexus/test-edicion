@@ -1,0 +1,18 @@
+{
+  "name": "Influencer 1",
+  "videos": [
+    {
+      "letter": "A",
+      "src": "v/36b76cf0870c7554d3c4.mp4"
+    },
+    {
+      "letter": "B",
+      "src": "v/ba203acf447b78aacf78.mp4"
+    },
+    {
+      "letter": "C",
+      "src": "v/cb788c983489bc52156e.mp4"
+    }
+  ],
+  "original": "v/40c098d16479485a3d2c.mp4"
+}

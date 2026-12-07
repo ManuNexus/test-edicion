@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Test a ciegas · Edición de vídeo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="loading" class="screen"><p class="muted">Cargando tu test…</p></section>
+
+  <section id="error" class="screen" hidden>
+    <h1>Enlace no válido</h1>
+    <p class="muted">Este enlace no corresponde a ningún test. Revisa que lo hayas copiado entero.</p>
+  </section>
+
+  <section id="intro" class="screen" hidden>
+    <p class="eyebrow">Test a ciegas</p>
+    <h1>Hola <span data-name></span> 👋</h1>
+    <p class="lead">Hemos editado <strong>tu vídeo</strong> con tres editores distintos. Queremos saber cuál te gusta más, sin que sepas cuál es cuál.</p>
+    <ul class="rules">
+      <li><strong>Mismas condiciones para todos.</strong> Los tres editores recibieron exactamente el mismo vídeo original, sin ninguna información adicional: ni instrucciones, ni contexto, ni referencias.</li>
+      <li><strong>Primera iteración.</strong> Lo que vas a ver es el primer resultado de cada uno, sin correcciones ni segundos intentos.</li>
+      <li><strong>A ciegas.</strong> Los vídeos están etiquetados como A, B y C en orden aleatorio. No te diremos cuál es cuál hasta que termine el test.</li>
+    </ul>
+    <p class="muted">Mira los tres y ordénalos del que más te gusta al que menos. Te llevará unos minutos.</p>
+    <button class="primary" id="start">Empezar</button>
+  </section>
+
+  <section id="test" class="screen wide" hidden>
+    <header class="test-head">
+      <h2>Ordena los vídeos</h2>
+      <p class="muted">Toca <b>1º</b>, <b>2º</b> o <b>3º</b> debajo de cada vídeo. 1º = el que más te gusta.</p>
+      <details id="original-wrap" hidden>
+        <summary>Ver el vídeo original (sin editar)</summary>
+        <video id="original" controls playsinline preload="metadata"></video>
+      </details>
+    </header>
+    <div id="cards" class="cards"></div>
+
+    <div class="final">
+      <label for="comment">¿Por qué los has ordenado así? <span class="muted">(opcional, pero nos ayuda mucho)</span></label>
+      <textarea id="comment" rows="4" maxlength="3000" placeholder="Qué te ha gustado o qué no de cada uno…"></textarea>
+      <p id="ranking-summary" class="summary"></p>
+      <button class="primary" id="submit" disabled>Enviar mi orden</button>
+      <p id="submit-error" class="error" hidden>No se ha podido enviar. Revisa tu conexión y vuelve a intentarlo.</p>
+    </div>
+  </section>
+
+  <section id="done" class="screen" hidden>
+    <h1>¡Gracias, <span data-name></span>! 🙌</h1>
+    <p class="lead">Hemos recibido tu respuesta.</p>
+    <p class="muted">Tu orden: <span id="done-ranking"></span></p>
+    <p class="muted">Te contaremos qué editor hizo cada vídeo cuando cerremos el test.</p>
+  </section>
+</main>
+
+<template id="card-tpl">
+  <article class="card">
+    <div class="card-head"><span class="letter"></span><span class="badge" hidden></span></div>
+    <video controls playsinline preload="metadata"></video>
+    <div class="rank" role="group" aria-label="Posición">
+      <button type="button" data-pos="1">1º</button>
+      <button type="button" data-pos="2">2º</button>
+      <button type="button" data-pos="3">3º</button>
+    </div>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
