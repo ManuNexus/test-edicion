@@ -28,7 +28,8 @@
     }
     test.endpoint = config.endpoint;
     test.ntfyTopic = config.ntfyTopic;
-    document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = test.name));
+    document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = test.name ? el.dataset.prefix + test.name : ""));
+    test.label = test.name || test.label;
 
     const prev = localStorage.getItem(doneKey);
     if (prev) {
@@ -111,10 +112,10 @@
     const ranking = ordered();
     // Sent by email via FormSubmit; field names are what you see in the email.
     const payload = {
-      _subject: `Test a ciegas · ${test.name}: ${ranking.join(" > ")}`,
+      _subject: `Test a ciegas · ${test.label}: ${ranking.join(" > ")}`,
       _template: "table",
       _captcha: "false",
-      Influencer: test.name,
+      Influencer: test.label,
       "1º": ranking[0],
       "2º": ranking[1],
       "3º": ranking[2],
@@ -138,7 +139,7 @@
           method: "POST",
           body: JSON.stringify({
             topic: test.ntfyTopic,
-            title: `${test.name}: ${ranking.join(" > ")}`,
+            title: `${test.label}: ${ranking.join(" > ")}`,
             tags: ["trophy"],
             message: Object.entries(payload)
               .filter(([k]) => !k.startsWith("_"))
